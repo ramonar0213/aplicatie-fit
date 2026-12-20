@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { bmr, targets, totals, glycemic } from '../../src/nutrition.js';
+import { bmr, targets, totals, glycemic, exerciseKcal, tdee, projectWeight, streak } from '../../src/nutrition.js';
+import { shift } from '../../src/dates.js';
 
 const ramona = { sex: 'f', age: 30, h: 165, w: 70, act: 1.375, goal: 'slabire' };
 
@@ -102,5 +103,60 @@ describe('glycemic (semaforul mesei)', () => {
     const r = glycemic([{ n: 'Piept de pui', g: 150 }, { n: 'Orez alb fiert', g: 200 }]);
     expect(r.lvl).toBe('r');
     expect(r.tip).toMatch(/legume/);
+  });
+});
+
+describe('adăugare rapidă', () => {
+  it('adună valorile introduse manual, fără încărcătură glicemică', () => {
+    const t = totals([{ quick: true, n: 'Prăjitură', k: 350, p: 5, c: 40, f: 18 }, { n: 'Piept de pui', g: 100 }]);
+    expect(t.k).toBeCloseTo(515);
+    expect(t.p).toBeCloseTo(36);
+    expect(t.gl).toBe(0);
+  });
+
+  it('tratează valorile lipsă ca zero', () => {
+    expect(totals([{ quick: true, n: 'X', k: 100 }]).p).toBe(0);
+  });
+});
+
+describe('exerciseKcal', () => {
+  it('calculează MET × kg × ore', () => {
+    expect(exerciseKcal(4.3, 70, 60)).toBe(301);
+    expect(exerciseKcal(8, 60, 30)).toBe(240);
+  });
+});
+
+describe('tdee', () => {
+  it('este BMR × factorul de activitate', () => {
+    expect(tdee(ramona)).toBe(Math.round(1420.25 * 1.375));
+  });
+});
+
+describe('projectWeight', () => {
+  it('un deficit de 500 kcal/zi scade ~2,3 kg în 5 săptămâni', () => {
+    expect(projectWeight(70, 1500, 0, 2000)).toBe(67.7);
+  });
+
+  it('exercițiile reduc aportul net', () => {
+    expect(projectWeight(70, 2000, 500, 2000)).toBe(67.7);
+  });
+
+  it('la echilibru greutatea rămâne aceeași', () => {
+    expect(projectWeight(70, 2000, 0, 2000)).toBe(70);
+  });
+});
+
+describe('streak', () => {
+  const t = '2026-12-20';
+  it('numără zilele consecutive până azi', () => {
+    expect(streak(['2026-12-20', '2026-12-19', '2026-12-18', '2026-12-15'], t, shift)).toBe(3);
+  });
+
+  it('dacă azi e gol, pornește de ieri', () => {
+    expect(streak(['2026-12-19', '2026-12-18'], t, shift)).toBe(2);
+  });
+
+  it('e zero fără jurnal recent', () => {
+    expect(streak(['2026-12-10'], t, shift)).toBe(0);
   });
 });

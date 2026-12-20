@@ -9,11 +9,16 @@ export function bmr({ sex, w, h, age }) {
   return 10 * w + 6.25 * h - 5 * age + (sex === 'm' ? 5 : -161);
 }
 
+/** Necesarul zilnic total (TDEE) = BMR × factorul de activitate. */
+export function tdee(profile) {
+  return Math.round(bmr(profile) * profile.act);
+}
+
 /** Ținte zilnice: kcal, proteine, carbohidrați, grăsimi, fibre (g) și apă (pahare de 250 ml). */
 export function targets(profile) {
-  const tdee = bmr(profile) * profile.act;
+  const total = bmr(profile) * profile.act;
   const factor = profile.goal === 'slabire' ? 0.82 : profile.goal === 'masa' ? 1.12 : 1;
-  let k = Math.round(tdee * factor);
+  let k = Math.round(total * factor);
   // Prag de siguranță: nu coborâm sub 1200 kcal (femei) / 1500 kcal (bărbați) fără aprobarea antrenoarei.
   const floor = profile.sex === 'm' ? 1500 : 1200;
   k = Math.max(k, floor);
@@ -28,6 +33,14 @@ export function targets(profile) {
 export function totals(items = []) {
   const t = { k: 0, p: 0, c: 0, f: 0, fi: 0, gl: 0 };
   for (const it of items) {
+    if (it.quick) {
+      // Adăugare rapidă: valorile vin direct, fără aliment din bază și fără încărcătură glicemică.
+      t.k += Number(it.k) || 0;
+      t.p += Number(it.p) || 0;
+      t.c += Number(it.c) || 0;
+      t.f += Number(it.f) || 0;
+      continue;
+    }
     const x = findFood(it.n);
     if (!x) continue;
     const m = (Number(it.g) || 0) / 100;
@@ -60,4 +73,41 @@ export function glycemic(items) {
     : t.fi < 5 ? 'Adaugă legume sau leguminoase pentru fibre și mănâncă-le primele.'
     : 'Înlocuiește carbohidrații rafinați cu variante integrale sau micșorează porția.';
   return { lvl, gl, tip, t };
+}
+
+/** Calorii arse la efort: MET × kg × ore. */
+export function exerciseKcal(met, kg, minutes) {
+  return Math.round((met * kg * minutes) / 60);
+}
+
+export const EXERCISES = [
+  { n: 'Mers alert', met: 4.3 },
+  { n: 'Alergare ușoară', met: 8 },
+  { n: 'Ciclism moderat', met: 6.8 },
+  { n: 'Antrenament de forță', met: 5 },
+  { n: 'HIIT', met: 8 },
+  { n: 'Înot', met: 6 },
+  { n: 'Yoga / Pilates', met: 3 },
+  { n: 'Dans / Aerobic', met: 6.5 },
+];
+
+/**
+ * Proiecția greutății: dacă fiecare zi ar arăta ca aceasta, cât ar cântări peste `days` zile.
+ * 7700 kcal ≈ 1 kg de țesut adipos.
+ */
+export function projectWeight(currentKg, eaten, burned, tdeeKcal, days = 35) {
+  const daily = eaten - burned - tdeeKcal;
+  return Math.round((currentKg + (daily * days) / 7700) * 10) / 10;
+}
+
+/** Zile consecutive cu jurnal, numărate înapoi de azi (sau de ieri, dacă azi e încă gol). */
+export function streak(daysWithLog, todayIso, shiftFn) {
+  const set = new Set(daysWithLog);
+  let d = set.has(todayIso) ? todayIso : shiftFn(todayIso, -1);
+  let n = 0;
+  while (set.has(d)) {
+    n++;
+    d = shiftFn(d, -1);
+  }
+  return n;
 }

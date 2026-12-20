@@ -3,43 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aplicația mea de fitness</title>
+<meta name="theme-color" content="#1b1530">
+<title>Jurnal fit – nutriție și fitness</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<header><div class="wrap">
-<h1>Aplicația mea de fitness</h1>
-<p>Jurnal de mese cu semafor glicemic, apă, antrenament și progres. Panoul antrenoarei arată cum ți-ar vedea clienții.</p>
-<nav class="mode"><a href="#client" id="m-client">Aplicația clientului</a><a href="#antrenor" id="m-coach">Panoul antrenoarei</a></nav>
-</div></header>
-<main>
-<section id="v-client" hidden>
-<p class="note" style="text-align:center">Datele se păstrează în acest browser.</p>
-<div class="phone">
-<div class="scr" id="scr"></div>
-<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#azi"><span class="logo" aria-hidden="true"></span>Jurnal fit</a>
+    <nav id="nav" aria-label="Meniu principal"></nav>
+    <p class="side-note">Datele se păstrează în acest browser.</p>
+  </aside>
+  <main id="view" tabindex="-1"></main>
 </div>
-</section>
-<section id="v-coach" hidden>
-<p class="note" style="max-width:1240px;margin-inline:auto">Clienți de exemplu, cu nume inventate. „Tu” folosește datele tale din aplicația clientului.</p>
-<div class="kpis" id="kpis"></div>
-<div class="coach"><div class="cl" id="clist"></div><div class="panel" id="cdet"></div></div>
-</section>
-</main>
+<nav class="bottom" id="bnav" aria-label="Meniu"></nav>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div>
-<h3 id="dlgt" style="font-size:20px">Adaugă masă</h3>
-<label class="field"><span>Masa</span><select id="mtype"><option>Mic dejun</option><option>Prânz</option><option>Cină</option><option>Gustare</option></select></label>
-<div class="preview" id="prev"></div>
-<label class="btn ghost" style="display:inline-flex;align-items:center;gap:8px">Fă o poză / alege imagine<input type="file" accept="image/*" id="photo" hidden></label>
-<label class="field"><span>Caută aliment</span><input id="q" placeholder="ex.: ou, pâine, brânză" autocomplete="off"></label>
-<div class="res" id="res"></div>
-<div class="items" id="items"></div>
-<div id="live" class="tip"></div>
-<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="save">Salvează masa</button><button class="btn ghost" id="cancel">Renunță</button></div>
-</div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="dlg-title"></h2><button class="x" id="dlg-close" aria-label="Închide">×</button></div>
+    <div id="dlg-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module" src="/src/app.js"></script>
 </body>

@@ -26,7 +26,8 @@ Datele sunt documente cheie → valoare:
 | Cheie | Conținut |
 | --- | --- |
 | `profile` | sex, vârstă, înălțime, greutate, factor de activitate, obiectiv |
-| `meal-<timestamp>` | data, tipul mesei, alimente cu gramaj, poză (data URL), feedback antrenoare |
+| `meal-<AAAA-LL-ZZ>-<secțiune>` | o masă a zilei (`mic-dejun`, `pranz`, `cina`, `gustari`): alimente cu gramaj sau adăugări rapide, poză (data URL), feedback antrenoare |
+| `ex-<timestamp>` | exercițiu: activitate, minute, calorii arse (MET × kg × ore) |
 | `day-<AAAA-LL-ZZ>` | pahare de apă, seriile bifate |
 | `w-<AAAA-LL-ZZ>` | greutate și circumferințe |
 | `ci-<AAAA-LL-ZZ>` | check-in: energie, somn, foame, stres, text |
@@ -46,6 +47,21 @@ Toate sunt salvate sub cheia `aplicatie-fit:v1` din `localStorage`. Le poți ins
 
 Toate regulile au teste unitare în `tests/unit/nutrition.test.js`, inclusiv valorile de la granițe (GL exact 10, 11, 20).
 
+## Ecrane și tipare de UX
+
+Interfața urmează tipare consacrate în aplicațiile de jurnal alimentar, cu design și conținut proprii:
+
+| Ecran | Ce face |
+| --- | --- |
+| Azi | Ecuația caloriilor (obiectiv − mâncare + exerciții = rămase), inele pentru macro-uri și fibre, apă, seria de zile consecutive, mascota Kiwi care comentează ziua |
+| Jurnal | Mesele zilei pe secțiuni, fiecare cu alimente, poză, semafor glicemic și feedback; exerciții; totalul zilei; „Încheie ziua” cu proiecția greutății peste 5 săptămâni |
+| Adaugă aliment | Trei moduri: Recente (după frecvență, cu ultimul gramaj), Caută (fără diacritice), Rapid (calorii introduse manual); porții rapide 50–250 g |
+| Antrenament | Programul zilei cu bifare pe serii; check-in |
+| Progres | Schimbarea de greutate, seria, media caloriilor, procentul de mese verzi, grafic greutate, bare pe 7 zile, măsurători |
+| Antrenoare | Lista clienților cu alerte, jurnalul fiecăruia, feedback pe mese |
+
+Rutele sunt în hash (`#azi`, `#jurnal` …), ca aplicația să funcționeze pe GitHub Pages fără configurare de server.
+
 ## Strategia de testare
 
 | Nivel | Unealtă | Ce acoperă | Când rulează |
@@ -53,6 +69,7 @@ Toate regulile au teste unitare în `tests/unit/nutrition.test.js`, inclusiv val
 | Unitar | Vitest | Calcule, căutare, date, stocare, cazuri limită (date corupte, stocare plină) | La fiecare push + zilnic |
 | End-to-end | Playwright | Fluxuri complete: adaugă masă, semafor, apă, persistență după reload, navigare pe zile, profil, progres, panou antrenoare, feedback client ↔ antrenoare | La fiecare push + zilnic |
 | Compatibilitate | Playwright projects | Chrome desktop, Android (Pixel 7, Chromium), iPhone 14 (WebKit) | La fel |
+| Navigare | Playwright | Meniul lateral pe desktop, meniul de jos pe telefon, pagina curentă marcată | La fel |
 | Securitate de bază | Playwright | Textul introdus nu se execută ca HTML (XSS) | La fel |
 | Layout mobil | Playwright | Fără scroll orizontal la 360 px | La fel |
 

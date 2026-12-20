@@ -1,8 +1,8 @@
-# Aplicația mea de fitness
+# Jurnal fit
 
-Aplicație de coaching fitness: jurnal alimentar cu poze și semafor glicemic, apă, antrenamente, progres și un panou pentru antrenoare.
+Aplicație web de nutriție și fitness: jurnal alimentar pe mese, cu căutare, porții și semafor glicemic, exerciții, apă, progres, mascota Kiwi și un panou pentru antrenoare.
 
-Stadiu: **versiune personală (v0.1)**. Datele se salvează în browser (`localStorage`). Conturile pentru clienți și serverul vin în etapa următoare (vezi [docs/ARHITECTURA.md](docs/ARHITECTURA.md)).
+Stadiu: **versiune personală (v0.2)**. Datele se salvează în browser (`localStorage`). Conturile pentru clienți și serverul vin în etapa următoare (vezi [docs/ARHITECTURA.md](docs/ARHITECTURA.md)).
 
 ## Adresa aplicației
 
@@ -48,8 +48,9 @@ Rapoartele (Playwright HTML, JUnit XML, acoperire cod) se descarcă din pagina f
 ```
 index.html              structura paginii
 src/
-  app.js                interfața (ecrane client + panou antrenoare)
-  nutrition.js          calcule: BMR, ținte, totaluri, semafor glicemic  ← logică pură, testată unitar
+  app.js                interfața: Azi, Jurnal, Antrenament, Progres, Profil, Antrenoare
+  icons.js              iconițe și mascota Kiwi (SVG)
+  nutrition.js          calcule: BMR, TDEE, ținte, totaluri, semafor glicemic, exerciții, proiecție, serie  ← logică pură, testată unitar
   foods.js              baza de alimente și căutarea
   dates.js              date calendaristice locale
   storage.js            stratul de date (localStorage acum, Supabase mai târziu)
