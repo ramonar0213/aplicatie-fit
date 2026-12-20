@@ -4,6 +4,12 @@ Aplicație de coaching fitness: jurnal alimentar cu poze și semafor glicemic, a
 
 Stadiu: **versiune personală (v0.1)**. Datele se salvează în browser (`localStorage`). Conturile pentru clienți și serverul vin în etapa următoare (vezi [docs/ARHITECTURA.md](docs/ARHITECTURA.md)).
 
+## Adresa aplicației
+
+**https://ramonar0213.github.io/aplicatie-fit/**
+
+Se publică automat după fiecare push pe `main`, doar dacă toate testele trec (jobul „Publicare pe GitHub Pages” din workflow).
+
 ## Pornire locală
 
 Ai nevoie de [Node.js 22](https://nodejs.org/).
@@ -33,7 +39,7 @@ Workflow-ul [`.github/workflows/teste.yml`](.github/workflows/teste.yml) ruleaz�
 
 - la fiecare `push` pe `main` și la fiecare pull request;
 - **zilnic la 06:00** (ora României, iarna) ca regresie programată;
-- manual, din tabul **Actions → Teste → Run workflow**.
+- manual, din tabul **Actions → Teste și publicare → Run workflow**.
 
 Rapoartele (Playwright HTML, JUnit XML, acoperire cod) se descarcă din pagina fiecărei rulări, la secțiunea **Artifacts**. Dacă o rulare eșuează, GitHub îți trimite email.
 

@@ -1,4 +1,4 @@
-name: Teste
+name: Teste și publicare
 
 on:
   push:
@@ -12,6 +12,9 @@ on:
 concurrency:
   group: teste-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   unitare:
@@ -54,3 +57,33 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+
+  publicare:
+    name: Publicare pe GitHub Pages
+    # Doar după ce toate testele trec, și doar pentru codul de pe main (nu la PR-uri).
+    needs: [unitare, e2e]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /aplicatie-fit/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
