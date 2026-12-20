@@ -1,4 +1,4 @@
-# Jurnal fit
+# Shapio
 
 Aplicație web de nutriție și fitness: jurnal alimentar pe mese, cu căutare, porții și semafor glicemic, exerciții, apă, progres, mascota Kiwi și un panou pentru antrenoare.
 
