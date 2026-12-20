@@ -1,0 +1,25 @@
+{
+  "name": "aplicatie-fit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicație de coaching fitness: jurnal alimentar cu semafor glicemic, apă, antrenamente, progres și panou pentru antrenoare.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:smoke": "playwright test --grep @smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
